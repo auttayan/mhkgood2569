@@ -89,23 +89,32 @@
       100% { transform: translate(30px, 40px) scale(1.1); }
     }
 
-    /* Glassmorphism Cards ตามภาพต้นแบบ */
+    /* Glassmorphism Cards */
     .glass-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.74);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow: 0 12px 32px -8px rgba(99, 102, 241, 0.12);
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .glass-card:hover {
       transform: translateY(-4px);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 20px 40px -10px rgba(109, 40, 217, 0.18);
     }
 
-    /* Hero Gradient Banner ตามการ์ด Today's Goal ในภาพ */
+    /* Top Responsive Navigator Glass Bar */
+    .top-nav-glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.1);
+    }
+
+    /* Hero Gradient Banner */
     .hero-banner {
       background: linear-gradient(125deg, #5b6cf9 0%, #7c5dfa 55%, #9f7aea 100%);
       box-shadow: 0 18px 36px -10px rgba(91, 108, 249, 0.45);
@@ -125,13 +134,24 @@
       pointer-events: none;
     }
 
-    /* Floating Bottom Dock Nav */
+    /* Floating Bottom Dock Nav (Mobile) */
     .bottom-dock {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 15px 35px rgba(79, 70, 229, 0.18);
+    }
+
+    /* Slide Drawer Transition */
+    .drawer-backdrop {
+      background: rgba(30, 27, 75, 0.35);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Custom Scrollbar */
@@ -148,6 +168,14 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #8b5cf6;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     .swal2-popup {
@@ -167,10 +195,144 @@
   <div class="blob-1"></div>
   <div class="blob-2"></div>
 
-  <!-- Main App Container -->
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+  <!-- ===================================================================== -->
+  <!-- Responsive Top Navigator Bar (Sticky across Desktop, Tablet, Mobile)   -->
+  <!-- ===================================================================== -->
+  <nav class="sticky top-0 z-40 top-nav-glass">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Brand / Navigator Trigger -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="toggleMobileDrawer(true)" class="md:hidden w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center active:scale-95 transition-all flex-shrink-0" aria-label="เปิดเมนูนำทาง">
+          <i class="fa-solid fa-bars-staggered text-base"></i>
+        </button>
 
-    <!-- Header Section (สไตล์ Good Morning / Hello Alex ในภาพ) -->
+        <a href="#top" onclick="switchMenu('ebook')" class="flex items-center gap-2.5 min-w-0 group">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" 
+               alt="ตรากระทรวงวัฒนธรรม" 
+               class="w-8 h-8 object-contain flex-shrink-0 group-hover:scale-105 transition-transform">
+          <span class="font-bold text-sm sm:text-base text-slate-800 truncate">
+            คุณธรรม <span class="text-indigo-600">สวจ.มหาสารคาม</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Desktop Inline Navigator Links -->
+      <div class="hidden md:flex items-center gap-1 bg-indigo-50/80 p-1 rounded-2xl border border-indigo-100/80">
+        <button onclick="switchMenu('ebook')" id="nav-ebook" class="top-nav-item px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open"></i>
+          <span>1. E-Book คู่มือ</span>
+        </button>
+        <button onclick="switchMenu('video')" id="nav-video" class="top-nav-item px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-play"></i>
+          <span>2. วิดีโอคู่มือ</span>
+        </button>
+        <button onclick="switchMenu('files')" id="nav-files" class="top-nav-item px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>3. ไฟล์ที่เกี่ยวข้อง</span>
+        </button>
+      </div>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button onclick="toggleSearchBar()" title="ค้นหาเอกสาร" class="w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-indigo-100 text-slate-700 hover:text-indigo-600 flex items-center justify-center shadow-sm active:scale-95 transition-all">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </button>
+        <button id="adminBtn" onclick="handleAdminAuth()" title="เข้าสู่ระบบผู้ดูแล" class="relative w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-indigo-100 text-slate-700 hover:text-indigo-600 flex items-center justify-center shadow-sm active:scale-95 transition-all">
+          <i id="adminIcon" class="fa-solid fa-user-shield text-sm"></i>
+          <span id="adminBadge" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-indigo-600 rounded-full ring-2 ring-white"></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- Mobile Slide-out Drawer Navigator                                     -->
+  <!-- ===================================================================== -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 drawer-backdrop opacity-0"></div>
+    <aside id="drawerPanel" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white/95 backdrop-blur-xl shadow-2xl border-r border-indigo-100 p-5 flex flex-col justify-between -translate-x-full drawer-panel overflow-y-auto">
+      <div>
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-4 border-b border-indigo-100">
+          <div class="flex items-center gap-3">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" 
+                 alt="ตรากระทรวงวัฒนธรรม" class="w-10 h-10 object-contain">
+            <div>
+              <div class="text-xs font-semibold text-indigo-600">เมนูนำทางระบบ</div>
+              <div class="text-sm font-bold text-slate-800">จังหวัดคุณธรรม 2569</div>
+            </div>
+          </div>
+          <button onclick="toggleMobileDrawer(false)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-500 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Main Menu Navigator Items -->
+        <div class="mt-5">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 mb-2">หมวดหมู่หลัก</p>
+          <div class="space-y-1.5">
+            <button onclick="switchMenu('ebook'); toggleMobileDrawer(false);" id="drawer-ebook" class="drawer-nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all">
+              <span class="flex items-center gap-3">
+                <i class="fa-solid fa-book-open w-5 text-center"></i>
+                <span>1. E-Book คู่มือ</span>
+              </span>
+              <span id="drawer-count-ebook" class="text-xs px-2 py-0.5 rounded-full bg-white/20">0</span>
+            </button>
+
+            <button onclick="switchMenu('video'); toggleMobileDrawer(false);" id="drawer-video" class="drawer-nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-700 hover:bg-indigo-50 transition-all">
+              <span class="flex items-center gap-3">
+                <i class="fa-solid fa-circle-play w-5 text-center text-blue-500"></i>
+                <span>2. วิดีโอคู่มือตามหมวดหมู่ย่อย</span>
+              </span>
+              <span id="drawer-count-video" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+            </button>
+
+            <button onclick="switchMenu('files'); toggleMobileDrawer(false);" id="drawer-files" class="drawer-nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-700 hover:bg-indigo-50 transition-all">
+              <span class="flex items-center gap-3">
+                <i class="fa-solid fa-folder-open w-5 text-center text-amber-500"></i>
+                <span>3. ไฟล์ที่เกี่ยวข้อง</span>
+              </span>
+              <span id="drawer-count-files" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Sub-Category Navigator inside Drawer -->
+        <div class="mt-6">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 mb-2">หมวดหมู่ย่อยในเมนูปัจจุบัน</p>
+          <div id="drawerSubCategories" class="flex flex-wrap gap-1.5 px-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Admin Action inside Drawer -->
+        <div class="mt-6 pt-4 border-t border-indigo-100 space-y-2">
+          <button onclick="toggleMobileDrawer(false); handleAdminAuth();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors">
+            <i class="fa-solid fa-user-shield w-5 text-center"></i>
+            <span id="drawerAdminLabel">เข้าสู่ระบบผู้ดูแล (Admin)</span>
+          </button>
+          <button id="drawerAddBtn" onclick="toggleMobileDrawer(false); openAdminModal();" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium text-white bg-emerald-500 hover:bg-emerald-600 transition-colors">
+            <i class="fa-solid fa-circle-plus w-5 text-center"></i>
+            <span>เพิ่มข้อมูลใหม่</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="pt-4 mt-6 border-t border-indigo-100 text-center text-[11px] text-slate-400">
+        สำนักงานวัฒนธรรมจังหวัดมหาสารคาม : พัฒนาระบบ 2569
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- Main App Container                                                    -->
+  <!-- ===================================================================== -->
+  <div id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- Header Section -->
     <header class="flex items-center justify-between gap-4 mb-6" data-aos="fade-down">
       <div class="flex items-center gap-3.5 sm:gap-4">
         <div class="relative flex-shrink-0">
@@ -188,17 +350,6 @@
           </h1>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คลังความรู้ดิจิทัล E-Book วิดีโอสาธิต และเอกสารประกอบการประเมิน</p>
         </div>
-      </div>
-
-      <!-- Top Action Icons (Search & Admin Login) -->
-      <div class="flex items-center gap-2.5 flex-shrink-0">
-        <button onclick="toggleSearchBar()" title="ค้นหาเอกสาร" class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-slate-700 hover:text-indigo-600 active:scale-95">
-          <i class="fa-solid fa-magnifying-glass text-base"></i>
-        </button>
-        <button id="adminBtn" onclick="handleAdminAuth()" title="เข้าสู่ระบบผู้ดูแล" class="relative w-11 h-11 rounded-full glass-card flex items-center justify-center text-slate-700 hover:text-indigo-600 active:scale-95">
-          <i id="adminIcon" class="fa-solid fa-user-shield text-base"></i>
-          <span id="adminBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-indigo-600 rounded-full ring-2 ring-white"></span>
-        </button>
       </div>
     </header>
 
@@ -248,7 +399,7 @@
       </div>
     </section>
 
-    <!-- Gradient Feature Banner (สไตล์ Today's Goal ในภาพต้นแบบ) -->
+    <!-- Gradient Feature Banner -->
     <section class="hero-banner rounded-3xl p-5 sm:p-7 text-white mb-7" data-aos="fade-up" data-aos-delay="150">
       <div class="flex items-center justify-between gap-4 relative z-10">
         <div class="max-w-xl">
@@ -264,7 +415,6 @@
         </button>
       </div>
       
-      <!-- Progress Bar ตกแต่งตามภาพ -->
       <div class="mt-5 relative z-10">
         <div class="flex justify-between text-xs text-indigo-100 mb-1.5">
           <span>หมวดหมู่ที่กำลังแสดงผล</span>
@@ -277,7 +427,7 @@
     </section>
 
     <!-- Desktop / Tablet Segmented Menu Tabs -->
-    <div class="hidden md:flex items-center justify-between gap-3 bg-white/60 backdrop-blur-md p-2 rounded-2xl border border-white mb-6 shadow-sm">
+    <div id="content-section" class="hidden md:flex items-center justify-between gap-3 bg-white/60 backdrop-blur-md p-2 rounded-2xl border border-white mb-6 shadow-sm">
       <div class="flex items-center gap-2">
         <button onclick="switchMenu('ebook')" id="tab-ebook" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md">
           <i class="fa-solid fa-book-open mr-2"></i>1. E-Book คู่มือ
@@ -300,7 +450,7 @@
       </div>
     </div>
 
-    <!-- Sub-Category Filter Pills (หมวดหมู่ย่อยแบบ Dynamic) -->
+    <!-- Sub-Category Filter Pills -->
     <div class="flex items-center justify-between mb-3">
       <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
         <span class="w-2 h-6 bg-indigo-500 rounded-full inline-block"></span>
@@ -313,9 +463,8 @@
       <!-- Filter buttons injected by JS -->
     </div>
 
-    <!-- Content List (สไตล์ Task List ในภาพต้นแบบ + รองรับ Inline Iframe) -->
+    <!-- Content List -->
     <main id="contentList" class="space-y-4 min-h-[260px]">
-      <!-- Loading Skeleton -->
       <div class="glass-card rounded-3xl p-6 text-center text-slate-500">
         <i class="fa-solid fa-spinner fa-spin text-3xl text-indigo-500 mb-3"></i>
         <p class="text-sm font-medium">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</p>
@@ -332,7 +481,7 @@
 
   </div>
 
-  <!-- Floating Bottom Navigation Bar (Mobile UI ตามภาพต้นแบบเป๊ะ) -->
+  <!-- Floating Bottom Navigation Bar (Mobile UI) -->
   <nav class="md:hidden fixed bottom-4 left-4 right-4 z-40 bottom-dock rounded-full px-3 py-2 flex items-center justify-around">
     <button onclick="switchMenu('ebook')" id="mob-ebook" class="mob-nav flex flex-col items-center justify-center py-1 px-3 text-indigo-600">
       <i class="fa-solid fa-book-open text-lg"></i>
@@ -344,7 +493,6 @@
       <span class="text-[10px] font-medium mt-0.5">วิดีโอคู่มือ</span>
     </button>
 
-    <!-- Center Plus Button (เหมือนปุ่มวงกลมสีม่วงตรงกลางในภาพ) -->
     <button onclick="handleCenterPlusButton()" class="w-13 h-13 -mt-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white shadow-lg shadow-indigo-400/50 flex items-center justify-center text-xl active:scale-90 transition-transform border-4 border-white">
       <i class="fa-solid fa-plus"></i>
     </button>
@@ -362,13 +510,13 @@
 
   <script>
     // =========================================================================
-    // ตั้งค่า URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้
+    // Google Apps Script Web App URL
     // =========================================================================
-    const GAS_WEB_APP_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbySxxjsNjd5mr-rFupJQGuPw2ENFL_cGT8urMzaYEpoQzdkVSU2VqxSs_FIUP7_nm_PSg/exec';
 
     // State Management
     let allItems = [];
-    let currentMenu = 'ebook'; // 'ebook' | 'video' | 'files'
+    let currentMenu = 'ebook';
     let currentSubCategory = 'ALL';
     let isAdmin = false;
     let adminCreds = { username: '', password: '' };
@@ -400,11 +548,9 @@
       }
     };
 
-    // Initialize App
     document.addEventListener('DOMContentLoaded', () => {
       AOS.init({ duration: 600, once: true });
       
-      // ตรวจสอบ Session Admin เดิม
       const savedAuth = sessionStorage.getItem('moral_admin_auth');
       if (savedAuth) {
         adminCreds = JSON.parse(savedAuth);
@@ -415,18 +561,53 @@
       fetchData();
     });
 
+    // Responsive Drawer Control
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById('mobileDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const panel = document.getElementById('drawerPanel');
+
+      if (open) {
+        renderDrawerSubCategories();
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          panel.classList.remove('-translate-x-full');
+        });
+      } else {
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('-translate-x-full');
+        setTimeout(() => {
+          drawer.classList.add('hidden');
+        }, 320);
+      }
+    }
+
+    function renderDrawerSubCategories() {
+      const container = document.getElementById('drawerSubCategories');
+      const menuItems = allItems.filter(item => item.mainMenu === currentMenu);
+      const subCats = ['ALL', ...new Set(menuItems.map(item => item.subCategory).filter(Boolean))];
+
+      container.innerHTML = subCats.map(cat => {
+        const active = currentSubCategory === cat;
+        const label = cat === 'ALL' ? 'ทั้งหมด' : cat;
+        return `
+          <button onclick="selectSubCategory('${escapeHtml(cat)}'); toggleMobileDrawer(false);"
+            class="px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+              active 
+                ? 'bg-indigo-600 text-white shadow-sm' 
+                : 'bg-indigo-50/70 text-slate-600 hover:bg-indigo-100'
+            }">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+    }
+
     // ดึงข้อมูลจาก Google Sheets ผ่าน GAS
     async function fetchData() {
-      if (GAS_WEB_APP_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'ยังไม่ได้ตั้งค่า Web App URL',
-          text: 'กรุณานำ URL จาก Google Apps Script มาใส่ในตัวแปร GAS_WEB_APP_URL ในไฟล์ index.html',
-          confirmButtonColor: '#6366f1'
-        });
-        return;
-      }
-
       try {
         const response = await fetch(GAS_WEB_APP_URL);
         const result = await response.json();
@@ -451,35 +632,46 @@
       }
     }
 
-    // อัปเดตตัวเลขสรุปในการ์ด Bento ทั้ง 3 ใบ
     function updateStats() {
-      document.getElementById('count-ebook').innerText = allItems.filter(i => i.mainMenu === 'ebook').length;
-      document.getElementById('count-video').innerText = allItems.filter(i => i.mainMenu === 'video').length;
-      document.getElementById('count-files').innerText = allItems.filter(i => i.mainMenu === 'files').length;
+      const cEbook = allItems.filter(i => i.mainMenu === 'ebook').length;
+      const cVideo = allItems.filter(i => i.mainMenu === 'video').length;
+      const cFiles = allItems.filter(i => i.mainMenu === 'files').length;
+
+      document.getElementById('count-ebook').innerText = cEbook;
+      document.getElementById('count-video').innerText = cVideo;
+      document.getElementById('count-files').innerText = cFiles;
+
+      document.getElementById('drawer-count-ebook').innerText = cEbook;
+      document.getElementById('drawer-count-video').innerText = cVideo;
+      document.getElementById('drawer-count-files').innerText = cFiles;
     }
 
-    // สลับเมนูหลัก (1. E-Book / 2. วิดีโอ / 3. ไฟล์)
     function switchMenu(menu) {
       currentMenu = menu;
       currentSubCategory = 'ALL';
 
-      // อัปเดต Banner
       const meta = menuMeta[menu];
       document.getElementById('bannerTitle').innerText = meta.title;
       document.getElementById('bannerDesc').innerText = meta.desc;
       document.getElementById('activeMenuBadge').innerText = meta.badge;
       document.getElementById('menuProgressBar').style.width = meta.progress;
 
-      // อัปเดตปุ่ม Desktop Tabs
       ['ebook', 'video', 'files'].forEach(m => {
+        const topNav = document.getElementById(`nav-${m}`);
         const tab = document.getElementById(`tab-${m}`);
         const mob = document.getElementById(`mob-${m}`);
+        const drawerItem = document.getElementById(`drawer-${m}`);
+
         if (m === menu) {
-          tab.className = 'menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md';
-          mob.className = 'mob-nav flex flex-col items-center justify-center py-1 px-3 text-indigo-600 font-semibold';
+          if (topNav) topNav.className = 'top-nav-item px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5';
+          if (tab) tab.className = 'menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md';
+          if (mob) mob.className = 'mob-nav flex flex-col items-center justify-center py-1 px-3 text-indigo-600 font-semibold';
+          if (drawerItem) drawerItem.className = 'drawer-nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all';
         } else {
-          tab.className = 'menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-white/80 transition-all';
-          mob.className = 'mob-nav flex flex-col items-center justify-center py-1 px-3 text-slate-400';
+          if (topNav) topNav.className = 'top-nav-item px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition-all flex items-center gap-1.5';
+          if (tab) tab.className = 'menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-white/80 transition-all';
+          if (mob) mob.className = 'mob-nav flex flex-col items-center justify-center py-1 px-3 text-slate-400';
+          if (drawerItem) drawerItem.className = 'drawer-nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-700 hover:bg-indigo-50 transition-all';
         }
       });
 
@@ -487,7 +679,6 @@
       renderContent();
     }
 
-    // สร้างปุ่มตัวกรองหมวดหมู่ย่อยอัตโนมัติตามข้อมูลที่มีในเมนูนั้นๆ
     function renderSubCategories() {
       const container = document.getElementById('subCategoryContainer');
       const menuItems = allItems.filter(item => item.mainMenu === currentMenu);
@@ -497,13 +688,13 @@
         const isActive = currentSubCategory === cat;
         const label = cat === 'ALL' ? 'ทั้งหมด' : cat;
         return `
-          <button onclick="selectSubCategory('${cat}')" 
+          <button onclick="selectSubCategory('${escapeHtml(cat)}')" 
             class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
               isActive 
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-300/50' 
                 : 'glass-card text-slate-600 hover:text-indigo-600'
             }">
-            ${label}
+            ${escapeHtml(label)}
           </button>
         `;
       }).join('');
@@ -515,7 +706,6 @@
       renderContent();
     }
 
-    // แสดงรายการเนื้อหา
     function renderContent() {
       const container = document.getElementById('contentList');
       const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -559,7 +749,6 @@
           <div class="glass-card rounded-3xl p-5 sm:p-6 transition-all" data-aos="fade-up" data-aos-delay="${idx * 50}">
             <div class="flex items-start justify-between gap-4">
               <div class="flex items-start gap-3.5 sm:gap-4">
-                <!-- Icon Circle แบบ Task List ในภาพต้นแบบ -->
                 <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${meta.color} flex items-center justify-center flex-shrink-0 mt-0.5">
                   <i class="fa-solid ${isIframe ? 'fa-code' : meta.icon} text-lg"></i>
                 </div>
@@ -583,10 +772,9 @@
                 </div>
               </div>
 
-              <!-- Action Buttons (User + Admin) -->
               <div class="flex items-center gap-1.5 flex-shrink-0">
                 ${!isIframe ? `
-                  <a href="${item.contentValue}" target="_blank" rel="noopener noreferrer" 
+                  <a href="${escapeHtml(item.contentValue)}" target="_blank" rel="noopener noreferrer" 
                      class="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1.5 transition-all">
                     <span>เปิดดู</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
@@ -609,7 +797,6 @@
               </div>
             </div>
 
-            <!-- กรณีเป็น Iframe ให้แสดงผลฝังในหน้าเว็บทันทีพร้อมปรับขนาดความสูงได้ -->
             ${isIframe ? `
               <div class="mt-4 pt-4 border-t border-indigo-100/80 iframe-container">
                 ${iframeHTML}
@@ -620,13 +807,11 @@
       }).join('');
     }
 
-    // สร้าง Iframe ที่รองรับทั้งการใส่ URL ตรงๆ และการวางโค้ด <iframe ...>
     function buildResponsiveIframe(rawValue, customHeight = '480px') {
       const height = customHeight || '480px';
       const trimmed = rawValue.trim();
 
       if (trimmed.toLowerCase().startsWith('<iframe')) {
-        // กรณี Admin วางแท็ก <iframe ...> ให้ปรับ width="100%" และ height ตามที่กำหนด
         let modified = trimmed
           .replace(/width=["'][^"']*["']/gi, 'width="100%"')
           .replace(/height=["'][^"']*["']/gi, `height="${height}"`);
@@ -636,12 +821,10 @@
         }
         return modified;
       } else {
-        // กรณี Admin วางเป็น URL
         return `<iframe src="${trimmed}" width="100%" height="${height}" frameborder="0" allowfullscreen loading="lazy"></iframe>`;
       }
     }
 
-    // ขยาย Iframe แบบเต็มหน้าจอผ่าน SweetAlert2
     function openFullscreenModal(id) {
       const item = allItems.find(i => i.id === id);
       if (!item) return;
@@ -657,7 +840,7 @@
     }
 
     // =========================================================================
-    // ระบบ ADMIN (Login / Create / Update / Delete)
+    // ระบบ ADMIN
     // =========================================================================
     function handleCenterPlusButton() {
       if (isAdmin) {
@@ -757,26 +940,30 @@
       const desktopCtrls = document.getElementById('adminControlsDesktop');
       const quickAdd = document.getElementById('quickAddBtn');
       const mobAdmin = document.getElementById('mob-admin');
+      const drawerAdminLabel = document.getElementById('drawerAdminLabel');
+      const drawerAddBtn = document.getElementById('drawerAddBtn');
 
       if (isAdmin) {
         badge.classList.remove('hidden');
         desktopCtrls.classList.remove('hidden');
         quickAdd.classList.remove('hidden');
         mobAdmin.classList.add('text-indigo-600');
+        if (drawerAdminLabel) drawerAdminLabel.innerText = 'จัดการระบบ / ออกจากระบบ Admin';
+        if (drawerAddBtn) drawerAddBtn.classList.remove('hidden');
       } else {
         badge.classList.add('hidden');
         desktopCtrls.classList.add('hidden');
         quickAdd.classList.add('hidden');
         mobAdmin.classList.remove('text-indigo-600');
+        if (drawerAdminLabel) drawerAdminLabel.innerText = 'เข้าสู่ระบบผู้ดูแล (Admin)';
+        if (drawerAddBtn) drawerAddBtn.classList.add('hidden');
       }
     }
 
-    // ฟอร์มเพิ่ม / แก้ไขข้อมูลในฐานข้อมูล
     async function openAdminModal(editId = null) {
       const item = editId ? allItems.find(i => i.id === editId) : null;
       const isEdit = !!item;
 
-      // ดึงหมวดหมู่ย่อยที่มีอยู่แล้วมาทำ Datalist ให้เลือกง่ายๆ หรือพิมพ์ใหม่ได้
       const existingSubs = [...new Set(allItems.map(i => i.subCategory).filter(Boolean))];
       const subOptions = existingSubs.map(s => `<option value="${escapeHtml(s)}">`).join('');
 
@@ -946,7 +1133,6 @@
       }
     }
 
-    // Utilities
     function toggleSearchBar() {
       const el = document.getElementById('searchContainer');
       el.classList.toggle('hidden');
