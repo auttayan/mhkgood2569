@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือการประเมิน ชุมชน องค์กร อำเภอ และจังหวัดคุณธรรม | สวจ.มหาสารคาม</title>
+  
+  <!-- Google Fonts: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+          },
+          colors: {
+            lavender: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef0ff 0%, #f5f3ff 45%, #e5e9ff 100%);
+      min-height: 100vh;
+      color: #1e1b4b;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Glowing Blobs */
+    .blob-1 {
+      position: fixed;
+      top: -10%;
+      right: -5%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+      animation: floatBlob 10s infinite alternate ease-in-out;
+    }
+
+    .blob-2 {
+      position: fixed;
+      bottom: 5%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+      animation: floatBlob 12s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 40px) scale(1.1); }
+    }
+
+    /* Glassmorphism Cards ตามภาพต้นแบบ */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -8px rgba(99, 102, 241, 0.12);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 40px -10px rgba(109, 40, 217, 0.18);
+    }
+
+    /* Hero Gradient Banner ตามการ์ด Today's Goal ในภาพ */
+    .hero-banner {
+      background: linear-gradient(125deg, #5b6cf9 0%, #7c5dfa 55%, #9f7aea 100%);
+      box-shadow: 0 18px 36px -10px rgba(91, 108, 249, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      right: -30px;
+      bottom: -40px;
+      width: 240px;
+      height: 180px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.02) 100%);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      pointer-events: none;
+    }
+
+    /* Floating Bottom Dock Nav */
+    .bottom-dock {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 15px 35px rgba(79, 70, 229, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f0fb;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c4b5fd;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8b5cf6;
+    }
+
+    .swal2-popup {
+      font-family: 'Prompt', sans-serif !important;
+      border-radius: 26px !important;
+    }
+    
+    .iframe-container iframe {
+      width: 100% !important;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body class="pb-28 md:pb-12">
+
+  <div class="blob-1"></div>
+  <div class="blob-2"></div>
+
+  <!-- Main App Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- Header Section (สไตล์ Good Morning / Hello Alex ในภาพ) -->
+    <header class="flex items-center justify-between gap-4 mb-6" data-aos="fade-down">
+      <div class="flex items-center gap-3.5 sm:gap-4">
+        <div class="relative flex-shrink-0">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-indigo-200 via-purple-100 to-white p-1.5 shadow-lg border border-white flex items-center justify-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" 
+                 alt="ตรากระทรวงวัฒนธรรม" 
+                 class="w-full h-full object-contain drop-shadow-sm">
+          </div>
+          <span class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-400 border-2 border-white rounded-full animate-pulse"></span>
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-medium text-indigo-500 tracking-wide">สำนักงานวัฒนธรรมจังหวัดมหาสารคาม</p>
+          <h1 class="text-lg sm:text-2xl md:text-3xl font-bold text-slate-900 leading-tight">
+            คู่มือการประเมิน ชุมชน องค์กร อำเภอ และจังหวัดคุณธรรม
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คลังความรู้ดิจิทัล E-Book วิดีโอสาธิต และเอกสารประกอบการประเมิน</p>
+        </div>
+      </div>
+
+      <!-- Top Action Icons (Search & Admin Login) -->
+      <div class="flex items-center gap-2.5 flex-shrink-0">
+        <button onclick="toggleSearchBar()" title="ค้นหาเอกสาร" class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-slate-700 hover:text-indigo-600 active:scale-95">
+          <i class="fa-solid fa-magnifying-glass text-base"></i>
+        </button>
+        <button id="adminBtn" onclick="handleAdminAuth()" title="เข้าสู่ระบบผู้ดูแล" class="relative w-11 h-11 rounded-full glass-card flex items-center justify-center text-slate-700 hover:text-indigo-600 active:scale-95">
+          <i id="adminIcon" class="fa-solid fa-user-shield text-base"></i>
+          <span id="adminBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-indigo-600 rounded-full ring-2 ring-white"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Search Bar -->
+    <div id="searchContainer" class="hidden mb-6 transition-all">
+      <div class="glass-card rounded-2xl p-2.5 flex items-center gap-3 px-4">
+        <i class="fa-solid fa-magnifying-glass text-indigo-400"></i>
+        <input type="text" id="searchInput" onkeyup="renderContent()" placeholder="พิมพ์คำค้นหา เช่น ชุมชนคุณธรรม, ตัวชี้วัด, แบบฟอร์ม..." 
+               class="w-full bg-transparent border-none focus:outline-none text-sm sm:text-base text-slate-700 placeholder-slate-400">
+        <button onclick="clearSearch()" class="text-xs text-slate-400 hover:text-rose-500 px-2 py-1">ล้าง</button>
+      </div>
+    </div>
+
+    <!-- Bento Stat Cards (3 Cards ด้านบนตามภาพต้นแบบ) -->
+    <section class="grid grid-cols-3 gap-3 sm:gap-5 mb-6" data-aos="fade-up" data-aos-delay="100">
+      <!-- Card 1: E-Book -->
+      <div onclick="switchMenu('ebook')" class="cursor-pointer glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-book-open text-lg sm:text-xl"></i>
+        </div>
+        <div>
+          <div id="count-ebook" class="text-2xl sm:text-3xl font-bold text-slate-800">0</div>
+          <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">E-Book คู่มือ</div>
+        </div>
+      </div>
+
+      <!-- Card 2: วิดีโอคู่มือ -->
+      <div onclick="switchMenu('video')" class="cursor-pointer glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-circle-play text-lg sm:text-xl"></i>
+        </div>
+        <div>
+          <div id="count-video" class="text-2xl sm:text-3xl font-bold text-slate-800">0</div>
+          <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">วิดีโอคู่มือ</div>
+        </div>
+      </div>
+
+      <!-- Card 3: ไฟล์ที่เกี่ยวข้อง -->
+      <div onclick="switchMenu('files')" class="cursor-pointer glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-folder-open text-lg sm:text-xl"></i>
+        </div>
+        <div>
+          <div id="count-files" class="text-2xl sm:text-3xl font-bold text-slate-800">0</div>
+          <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">ไฟล์ที่เกี่ยวข้อง</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gradient Feature Banner (สไตล์ Today's Goal ในภาพต้นแบบ) -->
+    <section class="hero-banner rounded-3xl p-5 sm:p-7 text-white mb-7" data-aos="fade-up" data-aos-delay="150">
+      <div class="flex items-center justify-between gap-4 relative z-10">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-medium mb-2.5">
+            <i class="fa-solid fa-award text-amber-300"></i>
+            <span>ระบบสนับสนุนการขับเคลื่อนจังหวัดคุณธรรม</span>
+          </div>
+          <h2 id="bannerTitle" class="text-xl sm:text-2xl font-bold mb-1">1. E-Book คู่มือการประเมิน</h2>
+          <p id="bannerDesc" class="text-xs sm:text-sm text-indigo-100">ศึกษาเกณฑ์การประเมินและแนวทางการพัฒนาคุณธรรมครบทุกมิติในรูปแบบหนังสืออิเล็กทรอนิกส์</p>
+        </div>
+        <button onclick="openAdminModal()" id="quickAddBtn" class="hidden sm:flex w-12 h-12 rounded-full bg-white text-indigo-600 items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform flex-shrink-0" title="เพิ่มข้อมูลใหม่">
+          <i class="fa-solid fa-plus text-lg"></i>
+        </button>
+      </div>
+      
+      <!-- Progress Bar ตกแต่งตามภาพ -->
+      <div class="mt-5 relative z-10">
+        <div class="flex justify-between text-xs text-indigo-100 mb-1.5">
+          <span>หมวดหมู่ที่กำลังแสดงผล</span>
+          <span id="activeMenuBadge">E-Book คู่มือ</span>
+        </div>
+        <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden">
+          <div id="menuProgressBar" class="h-full bg-white rounded-full transition-all duration-500" style="width: 33.33%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop / Tablet Segmented Menu Tabs -->
+    <div class="hidden md:flex items-center justify-between gap-3 bg-white/60 backdrop-blur-md p-2 rounded-2xl border border-white mb-6 shadow-sm">
+      <div class="flex items-center gap-2">
+        <button onclick="switchMenu('ebook')" id="tab-ebook" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md">
+          <i class="fa-solid fa-book-open mr-2"></i>1. E-Book คู่มือ
+        </button>
+        <button onclick="switchMenu('video')" id="tab-video" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-white/80 transition-all">
+          <i class="fa-solid fa-video mr-2"></i>2. วิดีโอคู่มือตามหมวดหมู่ย่อย
+        </button>
+        <button onclick="switchMenu('files')" id="tab-files" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-white/80 transition-all">
+          <i class="fa-solid fa-file-arrow-down mr-2"></i>3. ไฟล์ที่เกี่ยวข้อง
+        </button>
+      </div>
+      
+      <div id="adminControlsDesktop" class="hidden flex items-center gap-2">
+        <button onclick="openAdminModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium shadow-sm transition-all flex items-center gap-2">
+          <i class="fa-solid fa-circle-plus"></i> เพิ่มข้อมูลใหม่
+        </button>
+        <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-600 text-sm font-medium transition-all">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-Category Filter Pills (หมวดหมู่ย่อยแบบ Dynamic) -->
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+        <span class="w-2 h-6 bg-indigo-500 rounded-full inline-block"></span>
+        <span>รายการเนื้อหาและหมวดหมู่ย่อย</span>
+      </h3>
+      <span id="itemCounterLabel" class="text-xs sm:text-sm font-medium text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">กำลังโหลด...</span>
+    </div>
+
+    <div id="subCategoryContainer" class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar">
+      <!-- Filter buttons injected by JS -->
+    </div>
+
+    <!-- Content List (สไตล์ Task List ในภาพต้นแบบ + รองรับ Inline Iframe) -->
+    <main id="contentList" class="space-y-4 min-h-[260px]">
+      <!-- Loading Skeleton -->
+      <div class="glass-card rounded-3xl p-6 text-center text-slate-500">
+        <i class="fa-solid fa-spinner fa-spin text-3xl text-indigo-500 mb-3"></i>
+        <p class="text-sm font-medium">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 pt-6 pb-6 border-t border-indigo-200/60 text-center">
+      <div class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full glass-card text-xs sm:text-sm font-medium text-slate-600">
+        <i class="fa-solid fa-landmark text-indigo-500"></i>
+        <span>สำนักงานวัฒนธรรมจังหวัดมหาสารคาม : พัฒนาระบบ 2569</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating Bottom Navigation Bar (Mobile UI ตามภาพต้นแบบเป๊ะ) -->
+  <nav class="md:hidden fixed bottom-4 left-4 right-4 z-40 bottom-dock rounded-full px-3 py-2 flex items-center justify-around">
+    <button onclick="switchMenu('ebook')" id="mob-ebook" class="mob-nav flex flex-col items-center justify-center py-1 px-3 text-indigo-600">
+      <i class="fa-solid fa-book-open text-lg"></i>
+      <span class="text-[10px] font-semibold mt-0.5">E-Book</span>
+    </button>
+    
+    <button onclick="switchMenu('video')" id="mob-video" class="mob-nav flex flex-col items-center justify-center py-1 px-3 text-slate-400">
+      <i class="fa-solid fa-circle-play text-lg"></i>
+      <span class="text-[10px] font-medium mt-0.5">วิดีโอคู่มือ</span>
+    </button>
+
+    <!-- Center Plus Button (เหมือนปุ่มวงกลมสีม่วงตรงกลางในภาพ) -->
+    <button onclick="handleCenterPlusButton()" class="w-13 h-13 -mt-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white shadow-lg shadow-indigo-400/50 flex items-center justify-center text-xl active:scale-90 transition-transform border-4 border-white">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <button onclick="switchMenu('files')" id="mob-files" class="mob-nav flex flex-col items-center justify-center py-1 px-3 text-slate-400">
+      <i class="fa-solid fa-folder-open text-lg"></i>
+      <span class="text-[10px] font-medium mt-0.5">ไฟล์เกี่ยวข้อง</span>
+    </button>
+
+    <button onclick="handleAdminAuth()" id="mob-admin" class="mob-nav flex flex-col items-center justify-center py-1 px-3 text-slate-400">
+      <i class="fa-solid fa-user-shield text-lg"></i>
+      <span class="text-[10px] font-medium mt-0.5">Admin</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // ตั้งค่า URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้
+    // =========================================================================
+    const GAS_WEB_APP_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    // State Management
+    let allItems = [];
+    let currentMenu = 'ebook'; // 'ebook' | 'video' | 'files'
+    let currentSubCategory = 'ALL';
+    let isAdmin = false;
+    let adminCreds = { username: '', password: '' };
+
+    const menuMeta = {
+      ebook: {
+        title: '1. E-Book คู่มือการประเมิน',
+        desc: 'ศึกษาเกณฑ์การประเมินและแนวทางการพัฒนาคุณธรรมครบทุกมิติในรูปแบบหนังสืออิเล็กทรอนิกส์',
+        badge: 'E-Book คู่มือ',
+        progress: '33.33%',
+        icon: 'fa-book-open',
+        color: 'text-violet-600 bg-violet-100'
+      },
+      video: {
+        title: '2. วิดีโอคู่มือตามหมวดหมู่ย่อย',
+        desc: 'รับชมสื่อวีดิทัศน์แนะนำขั้นตอนการประเมินและการจัดทำเอกสารหลักฐานแยกตามประเภท',
+        badge: 'วิดีโอคู่มือ',
+        progress: '66.66%',
+        icon: 'fa-circle-play',
+        color: 'text-blue-600 bg-blue-100'
+      },
+      files: {
+        title: '3. ไฟล์ที่เกี่ยวข้องแยกตามหมวดหมู่ย่อย',
+        desc: 'ดาวน์โหลดแบบฟอร์ม ประกาศ คำสั่ง และเอกสารประกอบการประเมินชุมชน องค์กร อำเภอ และจังหวัดคุณธรรม',
+        badge: 'ไฟล์ที่เกี่ยวข้อง',
+        progress: '100%',
+        icon: 'fa-file-lines',
+        color: 'text-amber-600 bg-amber-100'
+      }
+    };
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({ duration: 600, once: true });
+      
+      // ตรวจสอบ Session Admin เดิม
+      const savedAuth = sessionStorage.getItem('moral_admin_auth');
+      if (savedAuth) {
+        adminCreds = JSON.parse(savedAuth);
+        isAdmin = true;
+        updateAdminUI();
+      }
+      
+      fetchData();
+    });
+
+    // ดึงข้อมูลจาก Google Sheets ผ่าน GAS
+    async function fetchData() {
+      if (GAS_WEB_APP_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'ยังไม่ได้ตั้งค่า Web App URL',
+          text: 'กรุณานำ URL จาก Google Apps Script มาใส่ในตัวแปร GAS_WEB_APP_URL ในไฟล์ index.html',
+          confirmButtonColor: '#6366f1'
+        });
+        return;
+      }
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL);
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+          allItems = result.data || [];
+          updateStats();
+          renderSubCategories();
+          renderContent();
+        } else {
+          throw new Error(result.message);
+        }
+      } catch (err) {
+        document.getElementById('contentList').innerHTML = `
+          <div class="glass-card rounded-3xl p-8 text-center">
+            <i class="fa-solid fa-triangle-exclamation text-4xl text-rose-500 mb-3"></i>
+            <h4 class="font-bold text-slate-800">ไม่สามารถโหลดข้อมูลได้</h4>
+            <p class="text-sm text-slate-500 mt-1">${err.message}</p>
+            <button onclick="fetchData()" class="mt-4 px-5 py-2 rounded-full bg-indigo-600 text-white text-sm">ลองใหม่อีกครั้ง</button>
+          </div>
+        `;
+      }
+    }
+
+    // อัปเดตตัวเลขสรุปในการ์ด Bento ทั้ง 3 ใบ
+    function updateStats() {
+      document.getElementById('count-ebook').innerText = allItems.filter(i => i.mainMenu === 'ebook').length;
+      document.getElementById('count-video').innerText = allItems.filter(i => i.mainMenu === 'video').length;
+      document.getElementById('count-files').innerText = allItems.filter(i => i.mainMenu === 'files').length;
+    }
+
+    // สลับเมนูหลัก (1. E-Book / 2. วิดีโอ / 3. ไฟล์)
+    function switchMenu(menu) {
+      currentMenu = menu;
+      currentSubCategory = 'ALL';
+
+      // อัปเดต Banner
+      const meta = menuMeta[menu];
+      document.getElementById('bannerTitle').innerText = meta.title;
+      document.getElementById('bannerDesc').innerText = meta.desc;
+      document.getElementById('activeMenuBadge').innerText = meta.badge;
+      document.getElementById('menuProgressBar').style.width = meta.progress;
+
+      // อัปเดตปุ่ม Desktop Tabs
+      ['ebook', 'video', 'files'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const mob = document.getElementById(`mob-${m}`);
+        if (m === menu) {
+          tab.className = 'menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md';
+          mob.className = 'mob-nav flex flex-col items-center justify-center py-1 px-3 text-indigo-600 font-semibold';
+        } else {
+          tab.className = 'menu-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-white/80 transition-all';
+          mob.className = 'mob-nav flex flex-col items-center justify-center py-1 px-3 text-slate-400';
+        }
+      });
+
+      renderSubCategories();
+      renderContent();
+    }
+
+    // สร้างปุ่มตัวกรองหมวดหมู่ย่อยอัตโนมัติตามข้อมูลที่มีในเมนูนั้นๆ
+    function renderSubCategories() {
+      const container = document.getElementById('subCategoryContainer');
+      const menuItems = allItems.filter(item => item.mainMenu === currentMenu);
+      const subCats = ['ALL', ...new Set(menuItems.map(item => item.subCategory).filter(Boolean))];
+
+      container.innerHTML = subCats.map(cat => {
+        const isActive = currentSubCategory === cat;
+        const label = cat === 'ALL' ? 'ทั้งหมด' : cat;
+        return `
+          <button onclick="selectSubCategory('${cat}')" 
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+              isActive 
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-300/50' 
+                : 'glass-card text-slate-600 hover:text-indigo-600'
+            }">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSubCategory(cat) {
+      currentSubCategory = cat;
+      renderSubCategories();
+      renderContent();
+    }
+
+    // แสดงรายการเนื้อหา
+    function renderContent() {
+      const container = document.getElementById('contentList');
+      const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      let filtered = allItems.filter(item => item.mainMenu === currentMenu);
+
+      if (currentSubCategory !== 'ALL') {
+        filtered = filtered.filter(item => item.subCategory === currentSubCategory);
+      }
+
+      if (keyword) {
+        filtered = filtered.filter(item => 
+          (item.title && item.title.toLowerCase().includes(keyword)) ||
+          (item.description && item.description.toLowerCase().includes(keyword)) ||
+          (item.subCategory && item.subCategory.toLowerCase().includes(keyword))
+        );
+      }
+
+      document.getElementById('itemCounterLabel').innerText = `พบ ${filtered.length} รายการ`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl p-10 text-center">
+            <div class="w-16 h-16 rounded-full bg-indigo-50 text-indigo-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <h4 class="font-bold text-slate-700">ยังไม่มีข้อมูลในหมวดหมู่นี้</h4>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">ผู้ดูแลระบบสามารถเพิ่มลิงก์หรือฝัง Iframe ได้ทันที</p>
+          </div>
+        `;
+        return;
+      }
+
+      const meta = menuMeta[currentMenu];
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const isIframe = item.contentType === 'iframe';
+        const iframeHTML = isIframe ? buildResponsiveIframe(item.contentValue, item.iframeHeight) : '';
+        
+        return `
+          <div class="glass-card rounded-3xl p-5 sm:p-6 transition-all" data-aos="fade-up" data-aos-delay="${idx * 50}">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5 sm:gap-4">
+                <!-- Icon Circle แบบ Task List ในภาพต้นแบบ -->
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${meta.color} flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i class="fa-solid ${isIframe ? 'fa-code' : meta.icon} text-lg"></i>
+                </div>
+                
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-700">
+                      ${escapeHtml(item.subCategory || 'ทั่วไป')}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${isIframe ? 'bg-purple-100 text-purple-700' : 'bg-emerald-100 text-emerald-700'}">
+                      <i class="fa-solid ${isIframe ? 'fa-window-maximize' : 'fa-link'} mr-1"></i>
+                      ${isIframe ? 'ฝังหน้าต่างแสดงผล (Iframe)' : 'ลิงก์ภายนอก / ดาวน์โหลด'}
+                    </span>
+                  </div>
+                  
+                  <h4 class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                    ${escapeHtml(item.title)}
+                  </h4>
+                  
+                  ${item.description ? `<p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(item.description)}</p>` : ''}
+                </div>
+              </div>
+
+              <!-- Action Buttons (User + Admin) -->
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                ${!isIframe ? `
+                  <a href="${item.contentValue}" target="_blank" rel="noopener noreferrer" 
+                     class="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1.5 transition-all">
+                    <span>เปิดดู</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  </a>
+                ` : `
+                  <button onclick="openFullscreenModal('${item.id}')" title="ขยายเต็มจอ"
+                     class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-expand text-sm"></i>
+                  </button>
+                `}
+
+                ${isAdmin ? `
+                  <button onclick="openAdminModal('${item.id}')" title="แก้ไข" class="w-9 h-9 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-600 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-pen-to-square text-sm"></i>
+                  </button>
+                  <button onclick="deleteItem('${item.id}')" title="ลบ" class="w-9 h-9 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-trash-can text-sm"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- กรณีเป็น Iframe ให้แสดงผลฝังในหน้าเว็บทันทีพร้อมปรับขนาดความสูงได้ -->
+            ${isIframe ? `
+              <div class="mt-4 pt-4 border-t border-indigo-100/80 iframe-container">
+                ${iframeHTML}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // สร้าง Iframe ที่รองรับทั้งการใส่ URL ตรงๆ และการวางโค้ด <iframe ...>
+    function buildResponsiveIframe(rawValue, customHeight = '480px') {
+      const height = customHeight || '480px';
+      const trimmed = rawValue.trim();
+
+      if (trimmed.toLowerCase().startsWith('<iframe')) {
+        // กรณี Admin วางแท็ก <iframe ...> ให้ปรับ width="100%" และ height ตามที่กำหนด
+        let modified = trimmed
+          .replace(/width=["'][^"']*["']/gi, 'width="100%"')
+          .replace(/height=["'][^"']*["']/gi, `height="${height}"`);
+        
+        if (!/height=/i.test(modified)) {
+          modified = modified.replace('<iframe', `<iframe height="${height}"`);
+        }
+        return modified;
+      } else {
+        // กรณี Admin วางเป็น URL
+        return `<iframe src="${trimmed}" width="100%" height="${height}" frameborder="0" allowfullscreen loading="lazy"></iframe>`;
+      }
+    }
+
+    // ขยาย Iframe แบบเต็มหน้าจอผ่าน SweetAlert2
+    function openFullscreenModal(id) {
+      const item = allItems.find(i => i.id === id);
+      if (!item) return;
+
+      const iframeHtml = buildResponsiveIframe(item.contentValue, '75vh');
+      Swal.fire({
+        title: item.title,
+        html: `<div class="iframe-container mt-2">${iframeHtml}</div>`,
+        width: '92%',
+        showConfirmButton: false,
+        showCloseButton: true
+      });
+    }
+
+    // =========================================================================
+    // ระบบ ADMIN (Login / Create / Update / Delete)
+    // =========================================================================
+    function handleCenterPlusButton() {
+      if (isAdmin) {
+        openAdminModal();
+      } else {
+        handleAdminAuth();
+      }
+    }
+
+    async function handleAdminAuth() {
+      if (isAdmin) {
+        Swal.fire({
+          title: 'เมนูผู้ดูแลระบบ',
+          text: 'คุณเข้าสู่ระบบในฐานะ Admin เรียบร้อยแล้ว',
+          icon: 'info',
+          showCancelButton: true,
+          showDenyButton: true,
+          confirmButtonText: '<i class="fa-solid fa-plus"></i> เพิ่มข้อมูลใหม่',
+          denyButtonText: '<i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ',
+          cancelButtonText: 'ปิด',
+          confirmButtonColor: '#6366f1',
+          denyButtonColor: '#ef4444'
+        }).then((res) => {
+          if (res.isConfirmed) openAdminModal();
+          if (res.isDenied) logoutAdmin();
+        });
+        return;
+      }
+
+      const { value: formValues } = await Swal.fire({
+        title: 'เข้าสู่ระบบผู้ดูแล (Admin)',
+        html: `
+          <div class="text-left space-y-3 mt-2">
+            <div>
+              <label class="text-xs font-semibold text-slate-600">ชื่อผู้ใช้งาน (Username)</label>
+              <input id="swal-user" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 text-sm" placeholder="กรอกชื่อผู้ใช้">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">รหัสผ่าน (Password)</label>
+              <input id="swal-pass" type="password" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 text-sm" placeholder="กรอกรหัสผ่าน">
+            </div>
+          </div>
+        `,
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: 'เข้าสู่ระบบ',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#6366f1',
+        preConfirm: () => {
+          const username = document.getElementById('swal-user').value.trim();
+          const password = document.getElementById('swal-pass').value.trim();
+          if (!username || !password) {
+            Swal.showValidationMessage('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน');
+            return false;
+          }
+          return { username, password };
+        }
+      });
+
+      if (formValues) {
+        Swal.fire({ title: 'กำลังตรวจสอบสิทธิ์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+        try {
+          const res = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'login', ...formValues })
+          });
+          const data = await res.json();
+
+          if (data.status === 'success') {
+            isAdmin = true;
+            adminCreds = formValues;
+            sessionStorage.setItem('moral_admin_auth', JSON.stringify(adminCreds));
+            updateAdminUI();
+            renderContent();
+            Swal.fire({ icon: 'success', title: 'เข้าสู่ระบบสำเร็จ', timer: 1500, showConfirmButton: false });
+          } else {
+            Swal.fire({ icon: 'error', title: 'เข้าสู่ระบบไม่สำเร็จ', text: data.message, confirmButtonColor: '#6366f1' });
+          }
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: err.message });
+        }
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      adminCreds = { username: '', password: '' };
+      sessionStorage.removeItem('moral_admin_auth');
+      updateAdminUI();
+      renderContent();
+      Swal.fire({ icon: 'success', title: 'ออกจากระบบแล้ว', timer: 1200, showConfirmButton: false });
+    }
+
+    function updateAdminUI() {
+      const badge = document.getElementById('adminBadge');
+      const desktopCtrls = document.getElementById('adminControlsDesktop');
+      const quickAdd = document.getElementById('quickAddBtn');
+      const mobAdmin = document.getElementById('mob-admin');
+
+      if (isAdmin) {
+        badge.classList.remove('hidden');
+        desktopCtrls.classList.remove('hidden');
+        quickAdd.classList.remove('hidden');
+        mobAdmin.classList.add('text-indigo-600');
+      } else {
+        badge.classList.add('hidden');
+        desktopCtrls.classList.add('hidden');
+        quickAdd.classList.add('hidden');
+        mobAdmin.classList.remove('text-indigo-600');
+      }
+    }
+
+    // ฟอร์มเพิ่ม / แก้ไขข้อมูลในฐานข้อมูล
+    async function openAdminModal(editId = null) {
+      const item = editId ? allItems.find(i => i.id === editId) : null;
+      const isEdit = !!item;
+
+      // ดึงหมวดหมู่ย่อยที่มีอยู่แล้วมาทำ Datalist ให้เลือกง่ายๆ หรือพิมพ์ใหม่ได้
+      const existingSubs = [...new Set(allItems.map(i => i.subCategory).filter(Boolean))];
+      const subOptions = existingSubs.map(s => `<option value="${escapeHtml(s)}">`).join('');
+
+      const { value: formData } = await Swal.fire({
+        title: isEdit ? 'แก้ไขข้อมูลในฐานข้อมูล' : 'เพิ่มข้อมูลใหม่เข้าสู่ระบบ',
+        width: '620px',
+        html: `
+          <div class="text-left space-y-3 mt-2 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-slate-600">1. เมนูหลัก *</label>
+                <select id="f-mainMenu" class="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500">
+                  <option value="ebook" ${(item?.mainMenu || currentMenu) === 'ebook' ? 'selected' : ''}>1. E-Book คู่มือ</option>
+                  <option value="video" ${(item?.mainMenu || currentMenu) === 'video' ? 'selected' : ''}>2. วิดีโอคู่มือตามหมวดหมู่ย่อย</option>
+                  <option value="files" ${(item?.mainMenu || currentMenu) === 'files' ? 'selected' : ''}>3. ไฟล์ที่เกี่ยวข้อง</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-600">2. หมวดหมู่ย่อย (เลือกหรือพิมพ์ใหม่) *</label>
+                <input id="f-subCategory" list="subCatList" value="${escapeHtml(item?.subCategory || '')}" 
+                       class="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500" 
+                       placeholder="เช่น ชุมชนคุณธรรม, องค์กรคุณธรรม">
+                <datalist id="subCatList">
+                  <option value="ชุมชนคุณธรรม">
+                  <option value="องค์กรคุณธรรม">
+                  <option value="อำเภอคุณธรรม">
+                  <option value="จังหวัดคุณธรรม">
+                  ${subOptions}
+                </datalist>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs font-semibold text-slate-600">3. ชื่อเรื่อง / ชื่อเอกสาร *</label>
+              <input id="f-title" value="${escapeHtml(item?.title || '')}" 
+                     class="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500" 
+                     placeholder="ระบุชื่อคู่มือ วิดีโอ หรือไฟล์เอกสาร">
+            </div>
+
+            <div>
+              <label class="text-xs font-semibold text-slate-600">4. คำอธิบายเพิ่มเติม</label>
+              <textarea id="f-description" rows="2" 
+                        class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500" 
+                        placeholder="รายละเอียดโดยย่อ (ถ้ามี)">${escapeHtml(item?.description || '')}</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-slate-600">5. รูปแบบการแสดงผล *</label>
+                <select id="f-contentType" onchange="toggleIframeHeightField()" class="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500">
+                  <option value="link" ${item?.contentType === 'link' ? 'selected' : ''}>แทรกลิงก์ (Link URL)</option>
+                  <option value="iframe" ${item?.contentType === 'iframe' ? 'selected' : ''}>แทรก Iframe (ฝังหน้าต่างแสดงผล)</option>
+                </select>
+              </div>
+              <div id="height-wrapper" class="${item?.contentType === 'iframe' ? '' : 'opacity-50'}">
+                <label class="text-xs font-semibold text-slate-600">6. ความสูง Iframe (ปรับขนาดได้)</label>
+                <input id="f-iframeHeight" value="${escapeHtml(item?.iframeHeight || '500px')}" 
+                       class="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500" 
+                       placeholder="เช่น 450px, 600px, 70vh">
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs font-semibold text-slate-600">7. URL ลิงก์ หรือ โค้ด &lt;iframe&gt; *</label>
+              <textarea id="f-contentValue" rows="3" 
+                        class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 font-mono text-xs" 
+                        placeholder="วาง URL (https://...) หรือวางโค้ด <iframe src='...'></iframe>">${escapeHtml(item?.contentValue || '')}</textarea>
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: isEdit ? 'บันทึกการแก้ไข' : 'บันทึกข้อมูล',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#6366f1',
+        preConfirm: () => {
+          const payload = {
+            mainMenu: document.getElementById('f-mainMenu').value,
+            subCategory: document.getElementById('f-subCategory').value.trim(),
+            title: document.getElementById('f-title').value.trim(),
+            description: document.getElementById('f-description').value.trim(),
+            contentType: document.getElementById('f-contentType').value,
+            iframeHeight: document.getElementById('f-iframeHeight').value.trim() || '500px',
+            contentValue: document.getElementById('f-contentValue').value.trim()
+          };
+
+          if (!payload.subCategory || !payload.title || !payload.contentValue) {
+            Swal.showValidationMessage('กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน');
+            return false;
+          }
+          return payload;
+        }
+      });
+
+      if (formData) {
+        Swal.fire({ title: 'กำลังบันทึกข้อมูลลง Google Sheets...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+        try {
+          const res = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: isEdit ? 'update' : 'create',
+              id: editId,
+              authUser: adminCreds.username,
+              authPass: adminCreds.password,
+              ...formData
+            })
+          });
+          const result = await res.json();
+
+          if (result.status === 'success') {
+            await fetchData();
+            switchMenu(formData.mainMenu);
+            Swal.fire({ icon: 'success', title: result.message, timer: 1500, showConfirmButton: false });
+          } else {
+            Swal.fire({ icon: 'error', title: 'ไม่สำเร็จ', text: result.message });
+          }
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: err.message });
+        }
+      }
+    }
+
+    function toggleIframeHeightField() {
+      const type = document.getElementById('f-contentType').value;
+      const wrapper = document.getElementById('height-wrapper');
+      if (type === 'iframe') {
+        wrapper.classList.remove('opacity-50');
+      } else {
+        wrapper.classList.add('opacity-50');
+      }
+    }
+
+    async function deleteItem(id) {
+      const confirm = await Swal.fire({
+        title: 'ยืนยันการลบข้อมูล?',
+        text: 'ข้อมูลนี้จะถูกลบออกจาก Google Sheets อย่างถาวร',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'ใช่, ลบเลย',
+        cancelButtonText: 'ยกเลิก'
+      });
+
+      if (confirm.isConfirmed) {
+        Swal.fire({ title: 'กำลังลบข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        try {
+          const res = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'delete',
+              id: id,
+              authUser: adminCreds.username,
+              authPass: adminCreds.password
+            })
+          });
+          const result = await res.json();
+          if (result.status === 'success') {
+            await fetchData();
+            Swal.fire({ icon: 'success', title: 'ลบข้อมูลเรียบร้อย', timer: 1300, showConfirmButton: false });
+          } else {
+            Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: result.message });
+          }
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: err.message });
+        }
+      }
+    }
+
+    // Utilities
+    function toggleSearchBar() {
+      const el = document.getElementById('searchContainer');
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) {
+        document.getElementById('searchInput').focus();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderContent();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
