@@ -205,7 +205,6 @@
   <nav class="sticky top-0 z-40 top-nav-glass">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       
-      <!-- Brand / Mobile Drawer Trigger -->
       <div class="flex items-center gap-2.5 min-w-0">
         <button onclick="toggleMobileDrawer(true)" class="md:hidden w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center active:scale-95 transition-all flex-shrink-0" aria-label="เปิดเมนูนำทาง">
           <i class="fa-solid fa-bars-staggered text-base"></i>
@@ -223,7 +222,6 @@
         </a>
       </div>
 
-      <!-- Desktop Inline Navigator Links -->
       <div class="hidden md:flex items-center gap-1 bg-indigo-50/80 p-1 rounded-2xl border border-indigo-100/80">
         <button onclick="switchMenu('ebook')" id="nav-ebook" class="top-nav-item px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5">
           <i class="fa-solid fa-book-open"></i>
@@ -239,7 +237,6 @@
         </button>
       </div>
 
-      <!-- Right Utility Actions -->
       <div class="flex items-center gap-2 flex-shrink-0">
         <button onclick="syncDataWithToast()" title="รีเฟรชข้อมูลล่าสุด" class="hidden sm:flex w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-indigo-100 text-slate-700 hover:text-indigo-600 items-center justify-center shadow-sm active:scale-95 transition-all">
           <i id="syncIcon" class="fa-solid fa-rotate text-sm"></i>
@@ -353,7 +350,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <p class="text-xs sm:text-sm font-medium text-indigo-500 tracking-wide">สำนักงานวัฒนธรรมจังหวัดมหาสารคาม</p>
             <span id="liveStatusPill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-100/80 text-emerald-700">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               <span>เชื่อมต่อฐานข้อมูลแล้ว</span>
             </span>
           </div>
@@ -488,7 +485,7 @@
 
   </div>
 
-  <!-- Back to Top Button (Desktop & Mobile) -->
+  <!-- Back to Top Button -->
   <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="กลับขึ้นด้านบน"
           class="hidden fixed bottom-24 md:bottom-7 right-5 z-30 w-11 h-11 rounded-full bg-white/90 hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200 shadow-lg flex items-center justify-center transition-all active:scale-95">
     <i class="fa-solid fa-arrow-up text-sm"></i>
@@ -523,32 +520,43 @@
 
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbySxxjsNjd5mr-rFupJQGuPw2ENFL_cGT8urMzaYEpoQzdkVSU2VqxSs_FIUP7_nm_PSg/exec';
+    const DRIVE_FOLDER_ID = '1vOjubCMwXJ_sAq4J0trlyPaoKos7-nei';
 
-    // ประเภทเนื้อหาที่เลือกได้ในส่วน Admin
     const CONTENT_TYPES = {
       link: {
         label: 'ลิงก์ / ดาวน์โหลดไฟล์',
         badgeClass: 'bg-emerald-100 text-emerald-700',
         icon: 'fa-link',
-        isIframe: false
+        isIframe: false,
+        isUpload: false
+      },
+      file_upload: {
+        label: 'ไฟล์บน Google Drive',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        icon: 'fa-cloud-arrow-up',
+        isIframe: false,
+        isUpload: true
       },
       ebook: {
         label: 'ลิงก์ E-Book',
         badgeClass: 'bg-violet-100 text-violet-700',
         icon: 'fa-book-open',
-        isIframe: false
+        isIframe: false,
+        isUpload: false
       },
       video: {
         label: 'ลิงก์วิดีโอ',
         badgeClass: 'bg-sky-100 text-sky-700',
         icon: 'fa-video',
-        isIframe: false
+        isIframe: false,
+        isUpload: false
       },
       iframe: {
         label: 'ฝังหน้าต่าง Iframe',
         badgeClass: 'bg-purple-100 text-purple-700',
         icon: 'fa-window-maximize',
-        isIframe: true
+        isIframe: true,
+        isUpload: false
       }
     };
 
@@ -785,6 +793,17 @@
       return CONTENT_TYPES[contentType] || CONTENT_TYPES.link;
     }
 
+    function getDownloadUrl(item) {
+      if (item.driveFileId) {
+        return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(item.driveFileId)}`;
+      }
+      const match = String(item.contentValue || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(match[1])}`;
+      }
+      return '';
+    }
+
     function renderContent() {
       const container = document.getElementById('contentList');
       const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -812,7 +831,7 @@
               <i class="fa-regular fa-folder-open"></i>
             </div>
             <h4 class="font-bold text-slate-700">ยังไม่มีข้อมูลในหมวดหมู่นี้</h4>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">ผู้ดูแลระบบสามารถเพิ่มลิงก์หรือฝัง Iframe ได้ทันที</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">ผู้ดูแลระบบสามารถอัปโหลดไฟล์ แทรกลิงก์ หรือฝัง Iframe ได้ทันที</p>
           </div>
         `;
         return;
@@ -824,6 +843,7 @@
         const typeCfg = getTypeConfig(item.contentType);
         const isIframe = typeCfg.isIframe;
         const iframeHTML = isIframe ? buildResponsiveIframe(item.contentValue, item.iframeHeight) : '';
+        const downloadUrl = getDownloadUrl(item);
         
         return `
           <div class="glass-card rounded-3xl p-5 sm:p-6 transition-all" data-aos="fade-up" data-aos-delay="${Math.min(idx * 40, 200)}">
@@ -852,16 +872,23 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-1.5 flex-shrink-0 self-end sm:self-start">
+              <div class="flex items-center gap-1.5 flex-shrink-0 self-end sm:self-start flex-wrap">
                 <button onclick="copyItemValue('${escapeHtml(item.id)}')" title="คัดลอกลิงก์ / โค้ด"
                         class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 flex items-center justify-center transition-all">
                   <i class="fa-regular fa-copy text-sm"></i>
                 </button>
 
+                ${downloadUrl ? `
+                  <a href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener noreferrer" title="ดาวน์โหลดไฟล์"
+                     class="w-9 h-9 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-700 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-download text-sm"></i>
+                  </a>
+                ` : ''}
+
                 ${!isIframe ? `
                   <a href="${escapeHtml(item.contentValue)}" target="_blank" rel="noopener noreferrer" 
                      class="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1.5 transition-all">
-                    <span>เปิดดู</span>
+                    <span>${typeCfg.isUpload ? 'เปิดไฟล์' : 'เปิดดู'}</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                   </a>
                 ` : `
@@ -937,7 +964,7 @@
     }
 
     // =========================================================================
-    // ระบบ ADMIN
+    // ระบบ ADMIN (รองรับอัปโหลดไฟล์ลง Google Drive โฟลเดอร์ 1vOjubCMwXJ_sAq4J0trlyPaoKos7-nei)
     // =========================================================================
     function handleCenterPlusButton() {
       if (isAdmin) {
@@ -1057,17 +1084,30 @@
       }
     }
 
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve(base64);
+        };
+        reader.onerror = (err) => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function openAdminModal(editId = null) {
       const item = editId ? allItems.find(i => i.id === editId) : null;
       const isEdit = !!item;
-      const defaultType = item?.contentType || (currentMenu === 'video' ? 'video' : currentMenu === 'ebook' ? 'ebook' : 'link');
+      const defaultType = item?.contentType || (currentMenu === 'files' ? 'file_upload' : currentMenu === 'video' ? 'video' : currentMenu === 'ebook' ? 'ebook' : 'link');
 
       const existingSubs = [...new Set(allItems.map(i => i.subCategory).filter(Boolean))];
       const subOptions = existingSubs.map(s => `<option value="${escapeHtml(s)}">`).join('');
 
       const { value: formData } = await Swal.fire({
         title: isEdit ? 'แก้ไขข้อมูลในฐานข้อมูล' : 'เพิ่มข้อมูลใหม่เข้าสู่ระบบ',
-        width: '660px',
+        width: '680px',
         html: `
           <div class="text-left space-y-3.5 mt-2 text-sm">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1096,21 +1136,25 @@
 
             <div>
               <label class="text-xs font-semibold text-slate-600">3. ประเภทเนื้อหา (Content Type) *</label>
-              <div id="typeSelectorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1.5">
-                <button type="button" data-type="link" onclick="pickContentType('link')" class="type-pill px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
-                  <i class="fa-solid fa-link"></i><span>ลิงก์ / ไฟล์</span>
+              <div id="typeSelectorGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-1.5">
+                <button type="button" data-type="file_upload" onclick="pickContentType('file_upload')" class="type-pill px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-all">
+                  <i class="fa-solid fa-cloud-arrow-up"></i><span>อัปโหลดไฟล์</span>
                 </button>
-                <button type="button" data-type="ebook" onclick="pickContentType('ebook')" class="type-pill px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                <button type="button" data-type="link" onclick="pickContentType('link')" class="type-pill px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-all">
+                  <i class="fa-solid fa-link"></i><span>ลิงก์</span>
+                </button>
+                <button type="button" data-type="ebook" onclick="pickContentType('ebook')" class="type-pill px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-all">
                   <i class="fa-solid fa-book-open"></i><span>E-Book</span>
                 </button>
-                <button type="button" data-type="video" onclick="pickContentType('video')" class="type-pill px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                <button type="button" data-type="video" onclick="pickContentType('video')" class="type-pill px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-all">
                   <i class="fa-solid fa-video"></i><span>วิดีโอ</span>
                 </button>
-                <button type="button" data-type="iframe" onclick="pickContentType('iframe')" class="type-pill px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                <button type="button" data-type="iframe" onclick="pickContentType('iframe')" class="type-pill px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-all">
                   <i class="fa-solid fa-window-maximize"></i><span>Iframe</span>
                 </button>
               </div>
               <input type="hidden" id="f-contentType" value="${escapeHtml(defaultType)}">
+              <input type="hidden" id="f-driveFileId" value="${escapeHtml(item?.driveFileId || '')}">
             </div>
 
             <div>
@@ -1120,14 +1164,27 @@
                      placeholder="ระบุชื่อคู่มือ วิดีโอ หรือไฟล์เอกสาร">
             </div>
 
-            <div>
-              <label class="text-xs font-semibold text-slate-600">5. ลิงก์ URL หรือ โค้ด &lt;iframe&gt; *</label>
-              <textarea id="f-contentValue" rows="2" 
-                        class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 font-mono text-xs" 
-                        placeholder="วางลิงก์ (https://...) หรือวางโค้ด <iframe ...></iframe> (ไม่จำเป็นต้องกรอกทุกอย่างถ้าเลือกแบบลิงก์)">${escapeHtml(item?.contentValue || '')}</textarea>
+            <!-- กล่องอัปโหลดไฟล์ลง Google Drive Folder: 1vOjubCMwXJ_sAq4J0trlyPaoKos7-nei -->
+            <div id="fileUploadBox" class="${defaultType === 'file_upload' ? '' : 'hidden'} bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-amber-900">
+                  <i class="fa-brands fa-google-drive mr-1 text-amber-600"></i>อัปโหลดไฟล์เข้า Drive Folder: <span class="font-mono text-[11px]">${DRIVE_FOLDER_ID}</span>
+                </span>
+              </div>
+              <input id="f-fileInput" type="file" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-white hover:file:bg-amber-600 cursor-pointer">
+              <p class="text-[11px] text-amber-800/80">รองรับไฟล์ PDF, Word, Excel, รูปภาพ, วิดีโอ ฯลฯ (แนะนำขนาดไฟล์ไม่เกิน ~25 MB ต่อครั้ง)</p>
             </div>
 
-            <!-- ส่วน Iframe ไม่บังคับกรอกทุกช่อง: แสดงเมื่อเลือกประเภท iframe -->
+            <div id="urlOrIframeBox">
+              <label id="f-contentValueLabel" class="text-xs font-semibold text-slate-600">
+                ${defaultType === 'file_upload' ? '5. ลิงก์ไฟล์บน Google Drive (สร้างอัตโนมัติหลังอัปโหลด หรือวางลิงก์เองได้)' : '5. ลิงก์ URL หรือ โค้ด &lt;iframe&gt; *'}
+              </label>
+              <textarea id="f-contentValue" rows="2" 
+                        class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 font-mono text-xs" 
+                        placeholder="${defaultType === 'file_upload' ? 'เลือกไฟล์ด้านบนเพื่ออัปโหลดขึ้น Drive หรือวางลิงก์ตรงที่นี่' : 'วางลิงก์ (https://...) หรือวางโค้ด <iframe ...></iframe>'}">${escapeHtml(item?.contentValue || '')}</textarea>
+            </div>
+
+            <!-- ส่วน Iframe ไม่บังคับกรอกทุกช่อง -->
             <div id="iframeOptionalBox" class="${defaultType === 'iframe' ? '' : 'hidden'} bg-indigo-50/70 border border-indigo-100 rounded-2xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-indigo-700"><i class="fa-solid fa-sliders mr-1"></i>ตั้งค่า Iframe เพิ่มเติม (ไม่บังคับกรอก — เว้นว่างได้)</span>
@@ -1158,27 +1215,88 @@
         `,
         didOpen: () => {
           pickContentType(defaultType);
+          const fileInput = document.getElementById('f-fileInput');
+          if (fileInput) {
+            fileInput.addEventListener('change', () => {
+              const file = fileInput.files && fileInput.files[0];
+              const titleEl = document.getElementById('f-title');
+              if (file && titleEl && !titleEl.value.trim()) {
+                titleEl.value = file.name.replace(/\.[^/.]+$/, '');
+              }
+            });
+          }
         },
         showCancelButton: true,
         confirmButtonText: isEdit ? 'บันทึกการแก้ไข' : 'บันทึกข้อมูล',
         cancelButtonText: 'ยกเลิก',
         confirmButtonColor: '#6366f1',
-        preConfirm: () => {
-          const payload = {
-            mainMenu: document.getElementById('f-mainMenu').value,
-            subCategory: document.getElementById('f-subCategory').value.trim() || 'ทั่วไป',
-            title: document.getElementById('f-title').value.trim(),
-            description: document.getElementById('f-description').value.trim(),
-            contentType: document.getElementById('f-contentType').value,
-            iframeHeight: document.getElementById('f-iframeHeight')?.value.trim() || '480px',
-            contentValue: document.getElementById('f-contentValue').value.trim()
-          };
+        preConfirm: async () => {
+          const contentType = document.getElementById('f-contentType').value;
+          const title = document.getElementById('f-title').value.trim();
+          const subCategory = document.getElementById('f-subCategory').value.trim() || 'ทั่วไป';
+          const description = document.getElementById('f-description').value.trim();
+          const mainMenu = document.getElementById('f-mainMenu').value;
+          const iframeHeight = document.getElementById('f-iframeHeight')?.value.trim() || '480px';
+          let contentValue = document.getElementById('f-contentValue').value.trim();
+          let driveFileId = document.getElementById('f-driveFileId').value.trim();
 
-          if (!payload.title || !payload.contentValue) {
-            Swal.showValidationMessage('กรุณากรอก "ชื่อเรื่อง" และ "ลิงก์ URL หรือโค้ด Iframe"');
+          if (!title) {
+            Swal.showValidationMessage('กรุณากรอก "ชื่อเรื่อง / ชื่อเอกสาร"');
             return false;
           }
-          return payload;
+
+          const fileInput = document.getElementById('f-fileInput');
+          const selectedFile = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+          if (contentType === 'file_upload') {
+            if (selectedFile) {
+              Swal.showLoading();
+              try {
+                const base64Data = await readFileAsBase64(selectedFile);
+                const uploadRes = await fetch(GAS_WEB_APP_URL, {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    action: 'uploadFile',
+                    authUser: adminCreds.username,
+                    authPass: adminCreds.password,
+                    fileName: selectedFile.name,
+                    mimeType: selectedFile.type || 'application/octet-stream',
+                    base64Data: base64Data,
+                    title: title
+                  })
+                });
+                const uploadJson = await uploadRes.json();
+                if (uploadJson.status !== 'success' || !uploadJson.file) {
+                  Swal.hideLoading();
+                  Swal.showValidationMessage('อัปโหลดไฟล์ไม่สำเร็จ: ' + (uploadJson.message || 'Unknown error'));
+                  return false;
+                }
+                contentValue = uploadJson.file.viewUrl;
+                driveFileId = uploadJson.file.fileId;
+              } catch (upErr) {
+                Swal.hideLoading();
+                Swal.showValidationMessage('เกิดข้อผิดพลาดระหว่างอัปโหลดไฟล์: ' + upErr.message);
+                return false;
+              }
+            } else if (!contentValue) {
+              Swal.showValidationMessage('กรุณาเลือกไฟล์ที่ต้องการอัปโหลด หรือระบุลิงก์ไฟล์');
+              return false;
+            }
+          } else if (!contentValue) {
+            Swal.showValidationMessage('กรุณากรอก "ลิงก์ URL หรือ โค้ด Iframe"');
+            return false;
+          }
+
+          return {
+            mainMenu,
+            subCategory,
+            title,
+            description,
+            contentType,
+            contentValue,
+            iframeHeight,
+            driveFileId
+          };
         }
       });
 
@@ -1214,23 +1332,38 @@
     function pickContentType(type) {
       const hiddenInput = document.getElementById('f-contentType');
       const iframeBox = document.getElementById('iframeOptionalBox');
+      const uploadBox = document.getElementById('fileUploadBox');
+      const valueLabel = document.getElementById('f-contentValueLabel');
+      const valueTextarea = document.getElementById('f-contentValue');
       if (!hiddenInput) return;
 
       hiddenInput.value = type;
 
       document.querySelectorAll('.type-pill').forEach(btn => {
         if (btn.getAttribute('data-type') === type) {
-          btn.className = 'type-pill px-3 py-2 rounded-xl border border-indigo-600 bg-indigo-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all';
+          btn.className = 'type-pill px-2.5 py-2 rounded-xl border border-indigo-600 bg-indigo-600 text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all';
         } else {
-          btn.className = 'type-pill px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all';
+          btn.className = 'type-pill px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 text-xs font-semibold flex items-center justify-center gap-1 transition-all';
         }
       });
 
       if (iframeBox) {
-        if (type === 'iframe') {
-          iframeBox.classList.remove('hidden');
+        if (type === 'iframe') iframeBox.classList.remove('hidden');
+        else iframeBox.classList.add('hidden');
+      }
+
+      if (uploadBox) {
+        if (type === 'file_upload') uploadBox.classList.remove('hidden');
+        else uploadBox.classList.add('hidden');
+      }
+
+      if (valueLabel && valueTextarea) {
+        if (type === 'file_upload') {
+          valueLabel.innerHTML = '5. ลิงก์ไฟล์บน Google Drive <span class="text-slate-400 font-normal">(ระบบสร้างให้อัตโนมัติเมื่อเลือกไฟล์)</span>';
+          valueTextarea.placeholder = 'เลือกไฟล์ด้านบนเพื่ออัปโหลดเข้าโฟลเดอร์ Drive อัตโนมัติ หรือวางลิงก์เองได้';
         } else {
-          iframeBox.classList.add('hidden');
+          valueLabel.innerHTML = '5. ลิงก์ URL หรือ โค้ด &lt;iframe&gt; *';
+          valueTextarea.placeholder = 'วางลิงก์ (https://...) หรือวางโค้ด <iframe ...></iframe>';
         }
       }
     }
@@ -1245,18 +1378,27 @@
     }
 
     async function deleteItem(id) {
+      const targetItem = allItems.find(i => i.id === id);
+      const hasDriveFile = !!(targetItem && targetItem.driveFileId);
+
       const confirm = await Swal.fire({
         title: 'ยืนยันการลบข้อมูล?',
-        text: 'ข้อมูลนี้จะถูกลบออกจาก Google Sheets อย่างถาวร',
+        text: hasDriveFile
+          ? 'รายการนี้มีไฟล์แนบบน Google Drive ด้วย คุณต้องการลบออกจากระบบอย่างไร?'
+          : 'ข้อมูลนี้จะถูกลบออกจาก Google Sheets อย่างถาวร',
         icon: 'warning',
         showCancelButton: true,
+        showDenyButton: hasDriveFile,
         confirmButtonColor: '#ef4444',
+        denyButtonColor: '#b91c1c',
         cancelButtonColor: '#64748b',
-        confirmButtonText: 'ใช่, ลบเลย',
+        confirmButtonText: hasDriveFile ? 'ลบเฉพาะรายการ (เก็บไฟล์ใน Drive)' : 'ใช่, ลบเลย',
+        denyButtonText: 'ลบทั้งรายการและไฟล์ใน Drive',
         cancelButtonText: 'ยกเลิก'
       });
 
-      if (confirm.isConfirmed) {
+      if (confirm.isConfirmed || confirm.isDenied) {
+        const deleteDriveFile = Boolean(confirm.isDenied);
         Swal.fire({ title: 'กำลังลบข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         try {
           const res = await fetch(GAS_WEB_APP_URL, {
@@ -1264,6 +1406,7 @@
             body: JSON.stringify({
               action: 'delete',
               id: id,
+              deleteDriveFile: deleteDriveFile,
               authUser: adminCreds.username,
               authPass: adminCreds.password
             })
